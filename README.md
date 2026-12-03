@@ -1,2 +1,2 @@
 # samsung_elfloader
-ELFLoader for Samsung Swift phones
+ELFLoader for Samsung Swift platform based phones
