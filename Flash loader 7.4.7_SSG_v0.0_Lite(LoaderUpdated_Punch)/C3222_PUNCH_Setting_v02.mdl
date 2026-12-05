@@ -1,0 +1,17 @@
+[Model : BALBOA]
+BaseBand : PNX4908
+Location : 3
+Lacation(TFS) : 2
+LoaderEx : 1
+LoaderEx_USB : 0
+LoaderEx_FILE : PUNCH_pnx4908load_cs2_v02.bin
+LoaderEx_Location : 4
+Command : 1101000
+Erase_OP : 1
+Communication : USB
+AdriveMarginSize : 25360
+NumOfDrive : 4
+BdriveSize : 53248
+DdriveSize : 20480
+MD5 : 1
+[Model_end]
