@@ -50,7 +50,7 @@ public final class ELFList extends javax.microedition.lcdui.Form {
     }
     
     private void runELF(String fileName) {
-        String fullPath = "/c/images/" + fileName; 
+        String fullPath = "/e/images/" + fileName; 
         
         midlet.runELF(fullPath);
     }
@@ -99,8 +99,11 @@ public final class ELFList extends javax.microedition.lcdui.Form {
         
         try {
             FileConnection conn = (FileConnection)Connector.open("file:///images/" + newDir);
-            if(!conn.exists() || !conn.isDirectory())
-                throw new IllegalStateException("Directory /c/images/ELF/" + newDir + " doesn't exist");
+            if(!conn.exists() || !conn.isDirectory()) {
+                conn = (FileConnection)Connector.open("file:///memorycard/images/" + newDir);
+                
+                append("Unable to open /images/" + newDir + " or /memorycard/images/" + newDir);
+            }
             
             currentDir = newDir;
             inflateList(conn.list());

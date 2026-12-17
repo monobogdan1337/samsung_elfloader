@@ -22,10 +22,13 @@ public class NativeCanvas extends Canvas {
     private Midlet midlet;
     
     private Thread thread;
+    private String loadState;
     
     public NativeCanvas(Midlet midlet)
     {
         super();
+        setFullScreenMode(true);
+        
         elfInterface = new ELFInterface();
         this.midlet = midlet;
     }
@@ -35,21 +38,26 @@ public class NativeCanvas extends Canvas {
         midlet.getDisplay().setCurrent(new Alert("Error", message, null, AlertType.ERROR), this);
     }
 
-    int x = 0;
+    protected void keyPressed(int keyCode) {
+        elfInterface.setKeyState(keyCode, true);
+    }
+
+    protected void keyReleased(int keyCode) {
+        elfInterface.setKeyState(keyCode, false);
+    }
+
     public void paint(Graphics g) {
-        x++;
         g.setColor(255, 255, 255);
-        g.fillRect(0, 0, 176, 220);
+        g.fillRect(0, 0, getWidth(), getHeight());
         g.setColor(0, 0, 0);
-        g.drawString("Return: " + elfInterface.update(), 0, 64, Graphics.LEFT | Graphics.TOP);
-        
+        g.drawString(elfInterface.getErrorString(elfInterface.update()), 0, 0, Graphics.LEFT | Graphics.TOP);
         
         repaint();
     }
     
     public void startELF(String fullPath)
     {
-        String state = elfInterface.tryLoad(fullPath);
+        loadState = elfInterface.tryLoad(fullPath);
         
         /*Graphics g = getGraphics();
         g.drawString("tryLoad: " + state, 0, 0, Graphics.LEFT | Graphics.TOP);
