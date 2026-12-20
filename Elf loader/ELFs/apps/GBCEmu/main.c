@@ -14,7 +14,6 @@ uint8_t rom[32768] = { 0 };
 uint8_t* ram = 0;
 
 GuiBitmap_t* bmp = 0;
-
 uint32_t inited = 0;
 
 uint8_t gb_rom_read(struct gb_s *gb, const uint_fast32_t addr)
@@ -59,7 +58,7 @@ void gb_error(struct gb_s *gb, const enum gb_error_e gb_err, const uint16_t val)
             break;
     }
 
-    void* f = fwFuncs->fopen("/e/gbe.txt", "w");
+    void* f = fwFuncs->fopen("/c/gbe.txt", "w");
     fwFuncs->fwrite(errStr, strlen(errStr), 1, f);
     fwFuncs->fclose(f);
 }
@@ -70,12 +69,10 @@ void gb_error(struct gb_s *gb, const enum gb_error_e gb_err, const uint16_t val)
 void lcd_draw_line(struct gb_s *gb, const uint8_t pixels[160],
 		   const uint_least8_t line)
 {
-
     uint32_t palette[] = { 0xFFFFFF, 0xA5A5A5, 0x525252, 0x000000 };
 
-    for(int i = 0; i < 128; i++)
+    for(int i = 0; i < LCD_WIDTH; i++)
     {
-        
         bmp->Buffer[line * bmp->Width + i] = palette[pixels[i] & 3];
     }
 }
@@ -86,13 +83,13 @@ void ExeInit()
 
     bmp = fwFuncs->getBitmap(GETBITMAP_TYPE_MAIN);
 
-    void* f = fwFuncs->fopen("/e/mario.gb", "rb");
+    void* f = fwFuncs->fopen("/c/mario.gb", "rb");
     size_t sz = fwFuncs->fread(rom, 1, 32768, f);
     fwFuncs->fclose(f);
     
     if(sz != 32768)
     {
-        f = fwFuncs->fopen("/e/inite.txt", "w");
+        f = fwFuncs->fopen("/c/inite.txt", "w");
     //fwFuncs->fwrite(errStr, strlen(errStr), 1, f);
     fwFuncs->fclose(f);
     }
@@ -110,7 +107,7 @@ void ExeInit()
     GB_INVALID_WRITE,
 
     GB_INVALID_MAX*/
-    switch(e)
+    /*switch(e)
     {
         case GB_INIT_INVALID_CHECKSUM:
             errStr = "Checksum error";
@@ -122,17 +119,17 @@ void ExeInit()
             errStr = "No error";
     }
 
-    f = fwFuncs->fopen("/e/init.txt", "w");
+    f = fwFuncs->fopen("/c/init.txt", "w");
     fwFuncs->fwrite(errStr, strlen(errStr), 1, f);
     fwFuncs->fclose(f);
-
+*/
     inited = 1;
 }
 
 void ExeFree()
 {
-    fwFuncs->free(rom);
-    fwFuncs->free(ram);
+    //fwFuncs->free(rom);
+    //fwFuncs->free(ram);
 }
 
 void ExeUpdate()
@@ -141,14 +138,40 @@ void ExeUpdate()
         gb_run_frame(&emuContext);
 }
 
-void ExeKeyPress(uint32_t keyCode)
-{
-    emuContext.direct.joypad_bits.start = 1;
+void emuSetJoypadBits(EKeyCode keyCode, uint8_t state) {
+    switch(keyCode)
+    {
+        case KeyLeft:
+            emuContext.direct.joypad_bits.left = state ? 1 : 0;
+            break;
+        case KeyRight:
+            emuContext.direct.joypad_bits.right = state ? 1 : 0;
+            break;
+        case KeyOK:
+            emuContext.direct.joypad_bits.start = state ? 1 : 0;
+            break;
+        case KeyLSoft:
+            emuContext.direct.joypad_bits.a = state ? 1 : 0;
+            break;
+        case KeyRSoft:
+            emuContext.direct.joypad_bits.b = state ? 1 : 0;
+            break;
+        case KeyDown:
+            emuContext.direct.joypad_bits.down = state ? 1 : 0;
+            break;
+        case KeyUp:
+            emuContext.direct.joypad_bits.up = state ? 1 : 0;
+    }
 }
 
-void ExeKeyRelease(uint32_t keyRelease)
+void ExeKeyPress(EKeyCode keyCode)
 {
-    emuContext.direct.joypad_bits.start = 0;
+    emuSetJoypadBits(keyCode, 1);
+}
+
+void ExeKeyRelease(EKeyCode keyCode)
+{
+    emuSetJoypadBits(keyCode, 0);
 }
 
 /**
@@ -173,10 +196,10 @@ int32_t main(ExeMessage_t* message, ELFLoaderFuncs_t* funcs)
             ExeFree();
             break;
         case EXE_MESSAGE_KEY_PRESS:
-            ExeKeyPress(message->Parameter);
+            ExeKeyPress((EKeyCode)message->Parameter);
             break;
         case EXE_MESSAGE_KEY_RELEASE:
-            ExeKeyRelease(message->Parameter);
+            ExeKeyRelease((EKeyCode)message->Parameter);
             break;
     }
     

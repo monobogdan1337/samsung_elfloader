@@ -1,3 +1,4 @@
+#include "E2121B_offsets.h"
 #include "hook.h"
 
 // Adjust with EL.bin size

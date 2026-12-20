@@ -47,11 +47,13 @@ public class NativeCanvas extends Canvas {
     }
 
     public void paint(Graphics g) {
-        g.setColor(255, 255, 255);
+        /*g.setColor(0, 0, 0);
         g.fillRect(0, 0, getWidth(), getHeight());
-        g.setColor(0, 0, 0);
-        g.drawString(elfInterface.getErrorString(elfInterface.update()), 0, 0, Graphics.LEFT | Graphics.TOP);
+        g.setColor(255, 255, 255);
+        g.drawString(elfInterface.getErrorString(), 0, 0, Graphics.LEFT | Graphics.TOP);
+        g.drawString("tryLoad: " + loadState, 0, 32, Graphics.LEFT | Graphics.TOP);*/
         
+        elfInterface.update();
         repaint();
     }
     
@@ -59,16 +61,8 @@ public class NativeCanvas extends Canvas {
     {
         loadState = elfInterface.tryLoad(fullPath);
         
-        /*Graphics g = getGraphics();
-        g.drawString("tryLoad: " + state, 0, 0, Graphics.LEFT | Graphics.TOP);
-        g.drawString("fullPath: " + fullPath, 0, 32, Graphics.LEFT | Graphics.TOP);
-        flushGraphics();*/
-        
-        
-        
-        /*if(!state.equals(ELFInterface.RESULT_OK))
-        {
-            showErrorMessage(elfInterface.getErrorString(state));
+        /*if(!elfInterface.isSucceded(loadState)) {
+            showErrorMessage(elfInterface.getErrorString(loadState) + ' ' + fullPath);
             return;
         }*/
         

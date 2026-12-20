@@ -2,7 +2,7 @@
 
 const char* GetPhoneModel()
 {
-    return MODEL_NAME;
+    return "Samsung";
 }
 
 unsigned int GetVersion()

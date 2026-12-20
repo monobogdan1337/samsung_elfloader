@@ -11,12 +11,17 @@ ELF_LOADER_OBJCOPY_FLAGS = -O binary -j .text bin/el.elf bin/el.bin
 
 ELF_LOADER_SRCS = ELFLoader/main.c ELFLoader/loader.c ELFLoader/C3222/functions.c
 
-all:
-	echo Compiling hook for E2121B
+all: infineon
+
+swift:
+	echo Compiling for SWIFT platform
+	echo Compiling for E2121B
 	$(MAKE) -C ELFLoader/E2121B/
 
-	echo Success
+	echo Compiling for S5610
+	$(MAKE) -C ELFLoader/S5610/
 
-	
-	echo Compiling el.bin
-	
+infineon:
+	echo Compiling for Infineon platform
+	echo Compiling for C3011
+	$(MAKE) -C ELFLoader/C3011/

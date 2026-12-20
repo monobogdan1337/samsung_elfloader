@@ -1,5 +1,5 @@
 MIDlet-1: Midlet,/icon.png,com.monobogdan.elfloader.Midlet
-MIDlet-Jar-Size: 12899
+MIDlet-Jar-Size: 14790
 MIDlet-Jar-URL: ELFLoader.jar
 MIDlet-Name: ELFLoader
 MIDlet-Vendor: Vendor

@@ -97,6 +97,42 @@ typedef struct
     void*(*GetAPI)(ELFLoaderAPI api);
 } ELFLoaderFuncs_t;
 
+typedef enum
+{
+    /*
+    Вверх -1
+Лево -3
+Право -4
+Вниз - 2
+Правый софткей -7
+Левый софткей -6
+Кнопка вызова 0
+ОК -5
+Цифры 0 до 9 48 - 57
+* 42
+# 35*/
+    KeyUnknown = 0,
+    KeyUp = -1,
+    KeyLeft = -3,
+    KeyRight = -4,
+    KeyDown = -2,
+    KeyRSoft = -7,
+    KeyLSoft = -6,
+    KeyOK = -5,
+    Key0 = 48,
+    Key1 = 49,
+    Key2 = 50,
+    Key3 = 51,
+    Key4 = 52,
+    Key5 = 53,
+    Key6 = 54,
+    Key7 = 55,
+    Key8 = 56,
+    Key9 = 57,
+    KeyStar = 42,
+    KeyPound = 35
+} EKeyCode;
+
 /**
  * Represents bitmap format.
  */

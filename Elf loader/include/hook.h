@@ -1,22 +1,6 @@
 #ifndef HOOK_H
 #define HOOK_H
 
-#ifdef MODEL_C3222
-#include "C3222_offsets.h"
-
-#define MODEL_NAME "GT-C3222"
-#endif
-
-#ifdef MODEL_E2121B
-#include <E2121B_offsets.h>
-
-#define MODEL_NAME "GT-E2121B"
-#endif
-
-#ifndef MODEL_DEFINED
-#error Model is not defined. Please specify model using -DMODEL
-#endif
-
 #define HOOK_STORAGE_MAGIC_NUMBER 0x12341337
 
 typedef struct

@@ -1,7 +1,7 @@
 /*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+ * Implements ELFInterface - interface to getPropertyHook and ELFLoader itself.
+ *
+ * @author monobogdan
  */
 
 package com.monobogdan.elfloader;
@@ -72,6 +72,15 @@ public class ELFInterface {
         }
         
         return invokeCommand(EL_LOAD_COMMAND + ' ' + elfFileName);
+    }
+    
+    /**
+     * Checks if string returned by hook is succeded
+     * @param result Result returend by tryLoad
+     * @return true if OK, false if not
+     */
+    public boolean isSucceded(String result) {
+        return result.equals("EOK");
     }
     
     /**
