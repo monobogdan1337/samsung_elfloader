@@ -55,7 +55,40 @@ typedef struct
     /* Phone */
     void(*atpSendCommand)(const char* string, uint16_t length);
     void(*playKeyTone)(uint16_t keyToneId);
-} FirmwareFuncs_t;
+} SwiftFirmwareFuncs_t;
+
+typedef struct {
+    uint16_t x;
+    uint16_t y;
+    uint16_t width;
+    uint16_t height;
+} ClipRect_t;
+
+typedef struct
+{
+    /* Allocator */
+    void*(*malloc)(size_t sz);
+    void*(*free)(void* ptr);
+
+    /* Files (IFS_*) */
+    void*(*IFS_OpenFile)(const wchar_t* fileName, uint16_t mode);
+    size_t(*IFS_ReadFile)(void* handle, void* buf, uint32_t length);
+    size_t(*IFS_WriteFile)(void* handle, void* buf, uint32_t length);
+    void(*IFS_CloseFile)(void* handle);
+    uint32_t(*IFS_FTell)(void* fileHandle);
+    int(*IFS_FSeek)(void* fileHandle, long offset, int origin);
+
+    void(*MessageBox)(uint32_t id, wchar_t* str, wchar_t* str2);
+
+    uint16_t*(*KidGetCurrentScreen)(uint32_t* ptr1, uint32_t* ptr2);
+    void(*UHLCDUpdateScreen)(ClipRect_t* t);
+    void(*KeyBeepOnce)(uint32_t id);
+
+    uint16_t(*GetCurrentPressedKey)();
+
+    uint32_t*(*GSMStartTimer)(uint32_t id, uint32_t ms, void(*callback)(), uint32_t userData);
+    void(*GSMStopTimer)(uint32_t id);
+} InfineonFirmwareFuncs_t;
 
 /**
  * Enumeration with available API's to get. All API's are guaranteed to be present on any platform.
@@ -67,13 +100,17 @@ typedef enum
      */
     APIUnknown = 0,
     /**
-     * Used to get pointer to FirmwareFuncs_t structure
-     */
-    APIOS = 1,
-    /**
      * Used to get pointer to GraphicsLib_t structure
      */
-    APIGraphics = 2
+    APIGraphics = 2,
+    /**
+     * Used to get Swift-specific functions
+     */
+    APISwift = 3,
+    /**
+     * Used to get Infineon-specific functions
+     */
+    APIInfineon = 4
 } ELFLoaderAPI;
 
 /**
@@ -95,22 +132,12 @@ typedef struct
     const char*(*GetPhoneModel)();
 
     void*(*GetAPI)(ELFLoaderAPI api);
+
+    EELFLoaderPlatform(*GetPlatform)();
 } ELFLoaderFuncs_t;
 
 typedef enum
 {
-    /*
-    Вверх -1
-Лево -3
-Право -4
-Вниз - 2
-Правый софткей -7
-Левый софткей -6
-Кнопка вызова 0
-ОК -5
-Цифры 0 до 9 48 - 57
-* 42
-# 35*/
     KeyUnknown = 0,
     KeyUp = -1,
     KeyLeft = -3,

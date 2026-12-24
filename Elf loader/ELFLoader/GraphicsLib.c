@@ -10,7 +10,7 @@ void CreateBitmapFromGUIBitmap(GuiBitmap_t* bitmap, Bitmap_t* outputBitmap)
 
 Bitmap_t* CreateBitmap(uint16_t width, uint16_t height, BitmapFormat format)
 {
-    FirmwareFuncs_t* funcs = GetFirmwareFuncs();
+    /*FirmwareFuncs_t* funcs = GetFirmwareFuncs();
 
     if(width < 1 || height < 1 || format == BitmapFormatUnknown)
         return 0;
@@ -18,20 +18,20 @@ Bitmap_t* CreateBitmap(uint16_t width, uint16_t height, BitmapFormat format)
     size_t sz = width * height * 2;
     Bitmap_t* ret = (Bitmap_t*)funcs->malloc(sizeof(Bitmap_t) + sz);
     if(!ret)
-        return 0; /* Allocation failed */
+        return 0;
     
     ret->Width = width;
     ret->Height = height;
     ret->Format = format;
     ret->Pixels = ret + 1;
     
-    return ret;
+    return ret;*/
 }
 
 void DestroyBitmap(Bitmap_t* bitmap)
 {
-    if(bitmap)
-        GetFirmwareFuncs()->free(bitmap);
+    /*if(bitmap)
+        GetFirmwareFuncs()->free(bitmap);*/
 }
 
 void PutPixel565(Bitmap_t* output, uint16_t x, uint16_t y, Color_t color)

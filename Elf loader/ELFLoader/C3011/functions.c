@@ -5,25 +5,35 @@
  */
 #include <loader.h>
 
- void elAssignFunctions(FirmwareFuncs_t* funcs)
- {
-    /* Core */
-    funcs->malloc = 0x434480 | 1;
-    funcs->free = 0x40D980 | 1;
-    funcs->fopen = 0x3527C0 | 1;
-    funcs->fread = 0x24BAF0 | 1;
-    funcs->fwrite = 0x352870 | 1;
-    funcs->fclose = 0x34B798 | 1;
-    funcs->ftell = 0x230F34 | 1;
-    funcs->fseek = 0x232F50 | 1;
-    funcs->atpSendCommand = 0x196394 | 1;
-    funcs->playKeyTone = 0x48ABEC | 1;
-    funcs->drawChars = 0x34EFE8 | 1;
+uint16_t GetCurrentPressedKey()
+{
+   /* Pressed_KeyCode variable. You can find it in UHSetPressedKey, in UHCallback function*/
+   uint16_t* keyPressedPtr = 0x60495B80;
+   
+   return *keyPressedPtr;
+}
 
-    /* Display */
-    funcs->getBitmap = 0x357A38 | 1;
+void elAssignInfineonFunctions(InfineonFirmwareFuncs_t* funcs)
+{
+   /* Core */
+   funcs->malloc = 0x40210E28 | 1;
+   funcs->free = 0x4036E3E8 | 1;
+   
+   funcs->IFS_OpenFile = 0x405F5E98 | 1;
+   funcs->IFS_ReadFile = 0x40609BCC | 1;
+   funcs->IFS_WriteFile = 0x405F9340 | 1;
+   funcs->IFS_CloseFile = 0x405F5FF0 | 1;
+   funcs->IFS_FTell = 0x4066F81C | 1;
+   funcs->IFS_FSeek = 0x405FF0A4 | 1;
+   
+   funcs->GetCurrentPressedKey = GetCurrentPressedKey;
+   funcs->MessageBox = 0x404ECCB4 | 1;
+   funcs->KidGetCurrentScreen = 0x4056C450 | 1;
+   funcs->UHLCDUpdateScreen = 0x40671750 | 1;
+   funcs->KeyBeepOnce = 0x40620E5C | 1;
 
-    /* Audio */
- }
+   funcs->GSMStartTimer = 0x407E1770 | 1;
+   funcs->GSMStopTimer = 0x406364A0 | 1;
+}
 
  

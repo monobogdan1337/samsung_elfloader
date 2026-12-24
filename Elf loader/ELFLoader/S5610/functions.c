@@ -5,7 +5,7 @@
  */
 #include <loader.h>
 
- void elAssignFunctions(FirmwareFuncs_t* funcs)
+ void elAssignSwiftFunctions(SwiftFirmwareFuncs_t* funcs)
  {
     /* Core */
     funcs->malloc = 0xE0042020 | 1;

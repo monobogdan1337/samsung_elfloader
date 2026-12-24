@@ -36,7 +36,20 @@ uint32_t mmi_Info_CB(void* window, int winId, int message, int unk)
 
     void(*BuildMMIVersion)(void* a1, int a2) = 0x403F92D4 | 1;
 
-    HookStorage* storage = 0x60492034;
+    /*
+         When porting to new model, please patch this address to any free 8-byte block in RAM. 
+         You can get it either from Java JAR buffer, or WAP browser safely
+    */
+    HookStorage* storage = 0x60AC6D60;
+
+    *((uint32_t*)(winBase + 676)) = 0xFFFF;
+    *((uint32_t*)(winBase + 680)) = 0xFFFF;
+    *((uint32_t*)(winBase + 684)) = 0xFFFF;
+    *((uint32_t*)(winBase + MMI_OFFSET_CONTROL1)) = HOOK_VERSION; // This will print hook version
+
+     /* It's very important to return valid values here. winBase + 0 seems like current window ID, while winBase +2 is somthing like window type or etc*/
+    *((int16_t*)(winBase + 2)) = -3566;
+    *((uint16_t*)winBase) = 576;
 
     if(message == 49)
     {
@@ -56,31 +69,19 @@ uint32_t mmi_Info_CB(void* window, int winId, int message, int unk)
             IFS_ReadFile(handle, elfLoader, ELF_LOADER_STATIC_SIZE);
             IFS_CloseFile(handle);
 
+            // Store pointer to ELFLoader entry function and write magicn umber
             storage->ElfLoaderEntry = (uint32_t)elfLoader | 1;
             storage->MagicNumber = HOOK_STORAGE_MAGIC_NUMBER;
-
-            storage->ElfLoaderEntry(message);
         }
     }
-    *((uint32_t*)0x6049203C) = 0x0;
-    *((uint32_t*)0x60492034) = 0x0;
-    
 
-
-    *((uint32_t*)(winBase + 676)) = 0xFFFF;
-    *((uint32_t*)(winBase + 680)) = 0xFFFF;
-    *((uint32_t*)(winBase + 684)) = 0xFFFF;
-    *((uint32_t*)(winBase + 772)) = HOOK_VERSION;
-    //*((uint32_t*)(winBase + 4)) = &title;
-
-    BuildMMIVersion(window, 1);
-
-    //void(*malloc)(size_t size) = 0x4062CEE4 | 1;
-    //void(*buildScreen)(void* window, int a2) = 0x40414270 | 1;
+    /* Translate message to ELFLoader */
+    if(storage->MagicNumber == HOOK_STORAGE_MAGIC_NUMBER)
+         return storage->ElfLoaderEntry(winBase, message);
+    else
+        mmi_MessageBoxString(7, L"Hook storage mismatch", L""); // This means HookStorage was overwritten in RAM, and therefore, pointer to it should be moved elsewhere
 
     //malloc(128);
-    /* It's very important to return valid values here. winBase + 0 seems like current window ID, while winBase +2 is somthing like window type or etc*/
-    *((int16_t*)(winBase + 2)) = -3566;
-    *((uint16_t*)winBase) = 576;
+
     return 0;
 }
